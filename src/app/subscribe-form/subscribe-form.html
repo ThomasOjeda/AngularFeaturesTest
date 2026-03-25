@@ -1,0 +1,48 @@
+<form action="">
+    <label for="name">Name:</label>
+    <input type="text" id="name" placeholder="Enter your name" #name [formField]="subscribeForm.firstName">
+    <br>
+    <label for="lastname">Last Name:</label>
+    <input type="text" id="lastname" placeholder="Enter your last name" #lastname [formField]="subscribeForm.lastName">
+    <br>
+    <label for="email">Subscribe to our newsletter: @if(subscribeForm.email().required()) {<span>*</span> }</label>
+    <input type="email" id="email" placeholder="Enter your email" #email [formField]="subscribeForm.email">
+    @if (subscribeForm.email().invalid() && subscribeForm.email().touched()) {
+        <br>
+        @for (error of subscribeForm.email().errors(); track $index) {
+            <span class="error">{{ error.message }}</span>
+        }
+    }
+    <br>
+    <label for="phone">Phone Number: @if(subscribeForm.phone().required()) {<span>*</span> }</label>
+    <input type="tel" id="phone" placeholder="Enter your phone number" #phone [formField]="subscribeForm.phone">
+    @if (subscribeForm.phone().invalid() && subscribeForm.phone().touched()) {
+        <br>
+        @for (error of subscribeForm.phone().errors(); track $index) {
+            <span class="error">{{ error.message }}</span>
+        }
+    }
+    <br>
+    <label for="sendViaText" >Send updates via text message:</label>
+    <input type="checkbox" id="sendViaText" #sendViaText [formField]="subscribeForm.sendViaText">
+    <br>
+    <label for="sendViaEmail" >Send updates via email:</label>
+    <input type="checkbox" id="sendViaEmail" #sendViaEmail [formField]="subscribeForm.sendViaEmail">
+    @if(subscribeForm.sendViaText().invalid() && (subscribeForm.sendViaText().touched() || subscribeForm.sendViaEmail().touched())) {
+        <br>
+        @for (error of subscribeForm.sendViaText().errors(); track $index) {
+            <span class="error">{{ error.message }}</span>
+        }
+    }
+    <br>
+    <label for="yearsAsFan" >How many years have you been a fan?</label>
+    <input type="number" id="yearsAsFan" placeholder="Enter the number of years" #yearsAsFan [formField]="subscribeForm.yearsAsAFan">
+    @if (subscribeForm.yearsAsAFan().invalid()) {
+        <br>
+        @for (error of subscribeForm.yearsAsAFan().errors(); track $index) {
+            <span class="error">{{ error.message }}</span>
+        }
+    }
+    <br>
+    <button type="submit" (click)="submitForm($event)">Subscribe</button>
+</form>

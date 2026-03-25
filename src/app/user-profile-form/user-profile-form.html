@@ -1,0 +1,32 @@
+<form>
+    <label for="firstName">First Name: @if(userProfileForm.firstName().required()) {<span>*</span> }</label>
+    <input type="text" id="firstName" placeholder="Enter your first name" #firstName [formField]="userProfileForm.firstName">
+    @if (userProfileForm.firstName().invalid() && userProfileForm.firstName().touched()) {
+        <br>
+        @for (error of userProfileForm.firstName().errors(); track $index) {
+            <span class="error">{{ error.message }}</span>
+        }
+    }
+    <br>
+    <label for="lastName">Last Name:</label>
+    <input type="text" id="lastName" placeholder="Enter your last name" #lastName [formField]="userProfileForm.lastName">
+    <br>
+    <label for="socialLinks" >Social Links:</label>
+    <div formArrayName="socialLinks">
+        @for (link of userProfile().socialLinks; track $index) {
+            <div>
+                <input type="text" placeholder="Enter social link" #socialLink [formField]="userProfileForm.socialLinks[$index]">
+                <button type="button" (click)="removeSocialLink($index)">Remove</button>
+            </div>
+            @let linkField = userProfileForm.socialLinks[$index];
+            @if (linkField().invalid() && linkField().touched()) {
+                <br>
+                @for (error of linkField().errors(); track error.kind) {
+                    <span class="error">{{ error.message }}</span>
+                }
+            }
+        }
+    </div>
+    <br>
+    <button type="button" (click)="userProfileForm.socialLinks().value.update((curr) => [...curr, ''])">Add Social Link</button>
+</form>
